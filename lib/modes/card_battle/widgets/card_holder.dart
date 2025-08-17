@@ -56,15 +56,19 @@ class CardHolder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        // Card Image
-        Positioned.fill(
-          child: FadeInImage.assetNetwork(
-            placeholder: '/assets/images/placeholders/card_placeholder.png', // Path to your placeholder image
-            image: cardImagePath, fit: BoxFit.contain,),
+    return Stack(children: [
+      // Card Image
+      Positioned.fill(
+        child: Image.asset(
+          cardImagePath,
+          fit: BoxFit.contain,
+          errorBuilder: (context, error, stackTrace) {
+            // Display the placeholder image if the main image fails to load
+            return Image.asset('assets/game_mode/tcg_card_battle/images/placeholders/card_placeholder.png',
+                fit: BoxFit.contain);
+          },
         ),
-
+      ),
         // Overlay for stats and info box
         Positioned.fill(
           child: Container(

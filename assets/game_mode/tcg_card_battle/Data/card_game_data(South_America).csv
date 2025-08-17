@@ -1,0 +1,46 @@
+Region,Name,Type,Culture/Region,Domain/Role,Short Lore Blurb,Overlaps/Links,Tags,Status,Impact,Confidence/Belief Level,Cluster/Theme,Media/Pop Links,Year/Timeline,Primary Source,Refrence,Image_Name
+South_America,Viracocha,God,Inca,Creator,Benevolent,Primordial deity,",",",",",",",",",",",",",",",",",",Viracocha
+South_America,Inti,God,Inca,Sun,Benevolent,Royal ancestor,",",",",",",",",",",",",",",",",",",Inti
+South_America,Mama Quilla,Goddess,Inca,Moon,Benevolent,"Marriage, calendars",",",",",",",",",",",",",",",",",",",Mama Quilla
+South_America,Illapa,God,Inca,"Thunder, weather",Neutral,War and storms,",",",",",",",",",",",",",",",",",",Illapa
+South_America,Pachamama,Goddess,Andes,Earth mother,Benevolent,Offerings/challas,",",",",",",",",",",",",",",",",",",Pachamama
+South_America,Supay,God,Andes,Underworld,Neutral,Huari mines lore,",",",",",",",",",",",",",",",",",",Supay
+South_America,Amaru,Serpent,Andes,Double-headed serpent,Neutral,Water and sky,",",",",",",",",",",",",",",",",",",Amaru
+South_America,Apu,Spirits,Andes,Mountain lords,Neutral,Local protectors,",",",",",",",",",",",",",",",",",",Apu
+South_America,Uku Pacha spirits,Spirits,Andes,Underworld beings,Neutral,"Caves, depths",",",",",",",",",",",",",",",",",",",Uku Pacha spirits
+South_America,Mama Cocha,Goddess,Inca,Sea goddess,Benevolent,Maritime,",",",",",",",",",",",",",",",",",",Mama Cocha
+South_America,Kon,God,Pre-Inca,"Wind, rain",Neutral,Ancient coastal deity,",",",",",",",",",",",",",",",",",",Kon
+South_America,Tupã,God,Guarani,Thunder,Neutral,Creator in some myths,",",",",",",",",",",",",",",",",",",Tupã
+South_America,Arasy,Goddess,Guarani,Moon,Neutral,Consort of Tupã,",",",",",",",",",",",",",",",",",",Arasy
+South_America,Curupira,Spirit,Tupi,Forest guardian,Trickster,Backward feet,",",",",",",",",",",",",",",",",",",Curupira
+South_America,Caipora,Spirit,Tupi,Forest protector,Trickster,Hunter of hunters,",",",",",",",",",",",",",",",",",",Caipora
+South_America,Mapinguari,Monster,Amazon,Giant sloth beast,Neutral,Rotten breath,",",",",",",",",",",",",",",",",",",Mapinguari
+South_America,Boiúna (Cobra Grande),Serpent,Amazon,Giant river serpent,Neutral,Shapeshifter,",",",",",",",",",",",",",",",",",",Boiúna (Cobra Grande)
+South_America,Iara (Yara),Mermaid,Brazil,Water seductress,Neutral,Seduces swimmers,",",",",",",",",",",",",",",",",",",Iara (Yara)
+South_America,Boto Encantado,Spirit,Amazon/Brazil,Dolphin seducer,Trickster,Turns human at night,",",",",",",",",",",",",",",",",",",Boto Encantado
+South_America,Boitatá,Serpent,Brazil,Fire serpent,Neutral,Guards fields,",",",",",",",",",",",",",",",",",",Boitatá
+South_America,Cuca,Witch,Brazil,Alligator-headed hag,Malevolent,Children’s bogey,",",",",",",",",",",",",",",",",",",Cuca
+South_America,Mula sem Cabeça,Monster,Brazil,Headless mule,Neutral,Cursed woman,",",",",",",",",",",",",",",",",",",Mula sem Cabeça
+South_America,Lobisomem,Werewolf,Brazil,Lycanthrope,Neutral,Portuguese influence,",",",",",",",",",",",",",",",",",",Lobisomem
+South_America,Negrinho do Pastoreio,Spirit,Brazil (South),Helper of oppressed,Benevolent,Popular devotion,",",",",",",",",",",",",",",",",",",Negrinho do Pastoreio
+South_America,Bumba-meu-boi,Figure,Brazil,Dying and revived ox,Neutral,Folk festival myth,",",",",",",",",",",",",",",",",",",Bumba-meu-boi
+South_America,Ngenechen,God,Mapuche,Supreme deity,Benevolent,Four aspects,",",",",",",",",",",",",",",",",",",Ngenechen
+South_America,Pillán,Spirits,Mapuche,Ancestral volcano spirits,Neutral,Thunderers,",",",",",",",",",",",",",",",",",",Pillán
+South_America,Wekufe,Spirits,Mapuche,Malevolent spirits,Malevolent,Cause illness,",",",",",",",",",",",",",",",",",",Wekufe
+South_America,Nguruvilu,Monster,Mapuche/Chilean,Water-fox serpent,Neutral,River hazards,",",",",",",",",",",",",",",",",",",Nguruvilu
+South_America,Caleuche,Ghost ship,Chiloé/Chile,Enchanted ship,Neutral,Sailors of the dead,",",",",",",",",",",",",",",",",",",Caleuche
+South_America,Pincoya,Sea spirit,Chiloé/Chile,Fertility of the sea,Benevolent,Dances for abundance,",",",",",",",",",",",",",",",",",",Pincoya
+South_America,Invunche,Monster,Chiloé/Chile,Twisted guardian,Malevolent,Servant of warlocks,",",",",",",",",",",",",",",",",",",Invunche
+South_America,El Trauco,Dwarf,Chiloé/Chile,Seducer dwarf,Trickster,Blames unwanted pregnancies,",",",",",",",",",",",",",",",",",",El Trauco
+South_America,Anchimayen,Spirits,Mapuche,Fiery child spirits,Neutral,Omens of death,",",",",",",",",",",",",",",",",",",Anchimayen
+South_America,Tunche,Spirit,Peru,Whistling death spirit,Malevolent,Jungle avenger,",",",",",",",",",",",",",",",",",",Tunche
+South_America,Pishtaco,Monster,Andes,Fat-sucking ghoul,Malevolent,Colonial panic,",",",",",",",",",",",",",",",",",",Pishtaco
+South_America,Jarjacha,Monster,Andes/Peru,Cursed incest demon,Malevolent,Llama-headed,",",",",",",",",",",",",",",",",",",Jarjacha
+South_America,Ekeko,Household god,Aymara,"Abundance, luck",Benevolent,Miniature offerings,",",",",",",",",",",",",",",",",",",Ekeko
+South_America,Teju Jagua,Monster,Guarani,Lizard-dog with seven heads,Neutral,Guardian of caves,",",",",",",",",",",",",",",",",",",Teju Jagua
+South_America,Mbói Tu’?,Monster,Guarani,Serpent with parrot head,Neutral,Wetlands,",",",",",",",",",",",",",",",",",",Mbói Tu’?
+South_America,Moñái,Monster,Guarani,Horned snake lord,Malevolent,Controls the plains,",",",",",",",",",",",",",",",",",",Moñái
+South_America,Jasy Jateré,Spirit,Guarani,Forest child abductor,Trickster,Golden hair,",",",",",",",",",",",",",",",",",",Jasy Jateré
+South_America,Kurupi,Monster,Guarani,Fertility demon,Trickster,Long prehensile member,",",",",",",",",",",",",",",",",",",Kurupi
+South_America,Ao Ao,Monster,Guarani,Man-eating sheep beast,Malevolent,Herd predator,",",",",",",",",",",",",",",",",",",Ao Ao
+South_America,Luison,Monster,Guarani,Werewolf of cemeteries,Neutral,Seventh son curse,",",",",",",",",",",",",",",",",",",Luison

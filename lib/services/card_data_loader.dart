@@ -7,23 +7,29 @@ import 'package:flutter/material.dart' as material; // Use material prefix
 class CardDataLoader {
   static Future<List<models.Card>> loadCardData(material.BuildContext context) async {
     final List<String> csvFilePaths = [
-      // Add the paths to all your category CSV files here with brackets
- 'assets/Data/card_game_data(Central_Africa).csv',
- 'assets/Data/card_game_data(China).csv', // Added China based on previous list
- 'assets/Data/card_game_data(Conspiracy_Myths).csv',
- 'assets/Data/card_game_data(Cryptids_Global).csv', // Included from previous list
- 'assets/Data/card_game_data(Europe).csv', // Included from previous list
- 'assets/Data/card_game_data(Household_agriculture).csv', // Corrected filename
- 'assets/Data/card_game_data(Indonesia_&_Pacific_Asia).csv', // Included from previous list, corrected folder
- 'assets/Data/card_game_data(Japan).csv', // Included from previous list
- 'assets/Data/card_game_data(Mexico).csv', // Included from previous list
- 'assets/Data/card_game_data(Middle_East).csv', // Included from previous list
- 'assets/Data/card_game_data(North Africa (Egypt & Maghreb)).csv', // Included from previous list, corrected folder
- 'assets/Data/card_game_data(North_America).csv', // Included from previous list
- 'assets/Data/card_game_data(Pagen_old_gods).csv', // Included from previous list, corrected folder
- 'assets/Data/card_game_data(Seasonal_Festive).csv', // Included from previous list, corrected folder
- 'assets/Data/card_game_data(South_America).csv', // Included from previous list
- 'assets/Data/card_game_data(Southeast_Asia).csv', // Included from previous list, corrected folder
+      // Update paths to the new location
+      'assets/game_mode/tcg_card_battle/Data/card_game_data(Central_Africa).csv',
+      'assets/game_mode/tcg_card_battle/Data/card_game_data(China).csv',
+      'assets/game_mode/tcg_card_battle/Data/card_game_data(Conspiracy_Myths).csv',
+      'assets/game_mode/tcg_card_battle/Data/card_game_data(Cryptids_Global).csv',
+      'assets/game_mode/tcg_card_battle/Data/card_game_data(Europe).csv',
+      'assets/game_mode/tcg_card_battle/Data/card_game_data(Household_agriculture).csv',
+      'assets/game_mode/tcg_card_battle/Data/card_game_data(India).csv', // Added India based on latest file listing
+      'assets/game_mode/tcg_card_battle/Data/card_game_data(Indonesia_&_Pacific_Asia).csv',
+      'assets/game_mode/tcg_card_battle/Data/card_game_data(Japan).csv',
+      'assets/game_mode/tcg_card_battle/Data/card_game_data(Korea).csv',
+      'assets/game_mode/tcg_card_battle/Data/card_game_data(Mexico).csv',
+      'assets/game_mode/tcg_card_battle/Data/card_game_data(Middle_East).csv',
+      'assets/game_mode/tcg_card_battle/Data/card_game_data(North Africa (Egypt & Maghreb)).csv',
+      'assets/game_mode/tcg_card_battle/Data/card_game_data(North America).csv',
+      'assets/game_mode/tcg_card_battle/Data/card_game_data(Pagen_old_gods).csv',
+      'assets/game_mode/tcg_card_battle/Data/card_game_data(Seasonal_Festive).csv',
+      'assets/game_mode/tcg_card_battle/Data/card_game_data(South_America).csv',
+      'assets/game_mode/tcg_card_battle/Data/card_game_data(Southeast_Asia).csv',
+      'assets/game_mode/tcg_card_battle/Data/card_game_data(Southern_Africa).csv', // Added based on latest file listing
+      'assets/game_mode/tcg_card_battle/Data/card_game_data(Steppe_Siberia).csv', // Added based on latest file listing
+      'assets/game_mode/tcg_card_battle/Data/card_game_data(Tibet & Nepal).csv', // Added based on latest file listing
+      'assets/game_mode/tcg_card_battle/Data/card_game_data(West Africa).csv', // Added based on latest file listing
     ];
 
     List<models.Card> allLoadedCards = [];
@@ -41,7 +47,7 @@ class CardDataLoader {
           if (row.length > 15) {
             try {
               // --- Extract data using column indices ---
-              final String imageName = row[17].toString();
+              final String imageName = row[16].toString();
               final String id = imageName; // Generate id from Image_Name
               final String name = row[1].toString();
               final String type = row[2].toString();
@@ -61,7 +67,7 @@ class CardDataLoader {
               final String primarySourceReference = row[14].toString();
 
               // --- Construct image path ---
-              final String cardImagePath = 'assets/images/card_battle/cards/${imageName}.png';
+              final String cardImagePath = 'assets/game_mode/tcg_card_battle/images/cards/${imageName}.png';
               try {
               } catch (imageError) {
                 print('Error loading image for card $name at path $cardImagePath: $imageError'); // Log error

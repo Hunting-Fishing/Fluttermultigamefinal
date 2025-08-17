@@ -1,0 +1,18 @@
+Region,Name,Type,Culture/Region,Domain/Role,Short Lore Blurb,Overlaps/Links,Tags,Status,Impact,Confidence/Belief Level,Cluster/Theme,Media/Pop Links,Year/Timeline,Primary Source,Refrence,Image_Name
+Household_Agriculture,Lares,Household gods,Roman,Home guardians,Benevolent,Protect family,",",",",",",",",",",",",",",",",",",Lares
+Household_Agriculture,Penates,Household gods,Roman,Pantry/provisions,Benevolent,Food stores,",",",",",",",",",",",",",",",",",",Penates
+Household_Agriculture,Terminus,God,Roman,"Boundaries, markers",Neutral,Stone posts,",",",",",",",",",",",",",",",",",",Terminus
+Household_Agriculture,Hestia,Goddess,Greek,Hearth,Benevolent,Domestic fire,",",",",",",",",",",",",",",",",",",Hestia
+Household_Agriculture,Priapus,God,Greek,"Fertility, gardens",Neutral,Apotropaic statues,",",",",",",",",",",",",",",",",",",Priapus
+Household_Agriculture,Pan,God,Greek,"Wild, shepherds",Neutral,Panic etymon,",",",",",",",",",",",",",",",",",",Pan
+Household_Agriculture,Hecate,Goddess,Greek,"Crossroads, ghosts",Neutral,Liminal goddess,",",",",",",",",",",",",",",",",",",Hecate
+Household_Agriculture,Domovoi,House spirit,Slavic,Home guardian,Benevolent,Needs offerings,",",",",",",",",",",",",",",",",",",Domovoi
+Household_Agriculture,Bannik,Bath spirit,Slavic,Bathhouse,Trickster,Steam divination,",",",",",",",",",",",",",",",",",",Bannik
+Household_Agriculture,Kikimora,House spirit,Slavic,Nightmare hag,Malevolent,Harasses sleepers,",",",",",",",",",",",",",",",",",",Kikimora
+Household_Agriculture,Brownie,House spirit,Celtic/Scottish,Helper sprite,Benevolent,Offended by clothes,",",",",",",",",",",",",",",",",",",Brownie
+Household_Agriculture,Knocker,Mine spirit,Cornish,Mine warnings,Neutral,Tapping in tunnels,",",",",",",",",",",",",",",",",",",Knocker
+Household_Agriculture,Epona,Goddess,Celtic,Horses,Benevolent,Widespread cult,",",",",",",",",",",",",",",",",",",Epona
+Household_Agriculture,Nodens,God,Celtic/British,"Healing, sea",Benevolent,Lydney Park temple,",",",",",",",",",",",",",",",",",",Nodens
+Household_Agriculture,Maponos,God,Celtic,"Youth, music",Neutral,Insular deity,",",",",",",",",",",",",",",",",",",Maponos
+Household_Agriculture,Disir,Ancestral spirits,Norse/Germanic,Female guardians,Benevolent,Matron cults,",",",",",",",",",",",",",",",",",",Disir
+Household_Agriculture,Alfar (Elves),Spirits,Norse/Germanic,Ancestral/land spirits,Neutral,Light/Dark elves,",",",",",",",",",",",",",",",",",",Alfar (Elves)

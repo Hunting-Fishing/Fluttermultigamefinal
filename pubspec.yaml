@@ -74,34 +74,10 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
-  # To add assets to your application, add an assets section, like this:
   assets:
-    - assets/images/
-    - assets/images/action2d/
-    - assets/images/action2d/characters/
-    - assets/images/action2d/backgrounds/
-    - assets/images/action2d/ui/
-    - assets/images/strategy_sim/
-    - assets/images/strategy_sim/units/
-    - assets/images/strategy_sim/maps/
-    - assets/images/strategy_sim/ui/
-    - assets/images/card_battle/
-    - assets/images/card_battle/cards/
-    - assets/images/card_battle/backgrounds/
-    - assets/images/card_battle/ui/
-    - assets/placeholders/card_placeholder.png
-    - assets/images/base_builder/
-    - assets/images/base_builder/buildings/
-    - assets/images/base_builder/units/
-    - assets/images/base_builder/ui/
-    - assets/images/red_string_theory/
-    - assets/images/red_string_theory/nodes/
-    - assets/images/red_string_theory/backgrounds/
-    - assets/images/red_string_theory/ui/
-    - assets/images/shared/
-    - assets/images/shared/icons/
-    - assets/images/shared/ui/
-    - assets/Data/ # Add this line here
+    - assets/game_mode/tcg_card_battle/Data/
+    - assets/game_mode/tcg_card_battle/images/
+
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
 
@@ -109,21 +85,15 @@ flutter:
   # https://flutter.dev/to/asset-from-package
 
   # To add custom fonts to your application, add a fonts section here,
-  # in this "flutter" section. Each entry in this list should have a
-  # "family" key with the font family name, and a "fonts" key with a
-  # list giving the asset and other descriptors for the font. For
-  # example:
-  # fonts:
-  #   - family: Schyler
-  #     fonts:
-  #       - asset: fonts/Schyler-Regular.ttf
-  #       - asset: fonts/Schyler-Italic.ttf
-  #         style: italic
-  #   - family: Trajan Pro
-  #     fonts:
-  #       - asset: fonts/TrajanPro.ttf
-  #       - asset: fonts/TrajanPro_Bold.ttf
-  #         weight: 700
-  #
+  # in this "flutter" section.
+  fonts:
+    - family: NotoSans
+      fonts:
+        - asset: assets/fonts/Noto_Sans/static/NotoSans-Regular.ttf
+        - asset: assets/fonts/Noto_Sans/static/NotoSans-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Noto_Sans/static/NotoSans-Italic.ttf
+          style: italic
+   
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
