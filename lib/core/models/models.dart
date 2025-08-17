@@ -2,18 +2,44 @@
 class Card {
   final String id;
   final String name;
+  final String cardImagePath;
   final int attack;
-  int health;
+  final int health;
+  final int energy;
+  final String rarity;
+  final int level;
+  final String type;
+  final int year;
+  final String copyrightMark;
+  final List<String> abilities;
+  final List<String> weaknesses;
+  final List<String> resistances;
+  final String infoText;
+  final String category;
 
   Card({
     required this.id,
     required this.name,
+    required this.cardImagePath,
     required this.attack,
     required this.health,
+    required this.energy,
+    required this.rarity,
+    required this.level,
+    required this.type,
+    required this.year,
+    required this.copyrightMark,
+    required this.abilities,
+    required this.weaknesses,
+    required this.resistances,
+    required this.infoText,
+    required this.category,
   });
 
 }
 
+// Represents the state of the player's inventory in the card battle mode
+// You can add more fields here as needed for the game logic
 // Represents the state of the player's base in the base builder mode
 class BaseState {
   final Map<String, int> resources;

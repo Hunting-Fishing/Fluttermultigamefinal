@@ -88,6 +88,7 @@ flutter:
     - assets/images/card_battle/cards/
     - assets/images/card_battle/backgrounds/
     - assets/images/card_battle/ui/
+    - assets/placeholders/card_placeholder.png
     - assets/images/base_builder/
     - assets/images/base_builder/buildings/
     - assets/images/base_builder/units/

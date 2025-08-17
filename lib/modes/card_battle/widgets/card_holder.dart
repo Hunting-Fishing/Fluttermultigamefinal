@@ -40,10 +40,9 @@ class CardHolder extends StatelessWidget {
       children: [
         // Card Image
         Positioned.fill(
-          child: Image.asset(
-            cardImagePath,
-            fit: BoxFit.contain, // Or BoxFit.cover, depending on desired effect
-          ),
+          child: FadeInImage.assetNetwork(
+            placeholder: '/assets/images/placeholders/card_placeholder.png', // Path to your placeholder image
+            image: cardImagePath, fit: BoxFit.contain,),
         ),
 
         // Overlay for stats and info box
