@@ -1,68 +1,66 @@
+// lib/main.dart
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart'; // Import Provider
-// import 'firebase_options.dart'; // Import Firebase Options
-import 'package:myapp/home_page.dart'; // Import HomePage
-import 'package:myapp/core/game_manager.dart'; // Import GameManager
-import 'package:myapp/services/card_service.dart'; // Import CardService
+import 'package:provider/provider.dart';
 
-void main() {
-  runApp(
-    MyApp(),
-  );
+import 'package:myapp/home_page.dart';
+import 'package:myapp/core/game_manager.dart';
+import 'package:myapp/services/card_service.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const AppRoot());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class AppRoot extends StatelessWidget {
+  const AppRoot({super.key});
+
   @override
   Widget build(BuildContext context) {
-    return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => GameManager()),
-        Provider<CardService>(
-          create: (context) async {
-            final cardService = CardService();
-            await cardService.loadCards(context);
-            return cardService;
-          },
-        ),
-      ],
-      child: const AppInitializer(), // Use a new widget to handle async loading
+    return FutureBuilder<CardService>(
+      future: initializeCardService(context),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const MaterialApp(
+            home: Scaffold(
+              body: Center(child: CircularProgressIndicator()),
+            ),
+          );
+        }
+        if (snapshot.hasError || !snapshot.hasData) {
+          return MaterialApp(
+            home: Scaffold(
+              body: Center(child: Text('Failed to initialize: ${snapshot.error}')),
+            ),
+          );
+        }
+
+        final cardService = snapshot.data!;
+
+        return MultiProvider(
+          providers: [
+            ChangeNotifierProvider<GameManager>(create: (_) => GameManager()),
+            ChangeNotifierProvider<CardService>.value(value: cardService),
+          ],
+          child: const MyApp(),
+        );
+      },
     );
   }
 }
 
+Future<CardService> initializeCardService(BuildContext context) async {
+  final cardService = CardService();
+  await cardService.loadCards(context);
+  return cardService;
+}
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return const MaterialApp(
-      home: HomePage(), // Use HomePage as the home screen
-    );
-  }
-}
-
-// Widget to handle asynchronous initialization and show loading indicator
-class AppInitializer extends StatelessWidget {
-  const AppInitializer({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    // We need to access the Future from the CardService Provider
-    // Since the create function in the Provider is async, Provider.of will
-    // give us a Future. We use a FutureBuilder to wait for it.
-    return FutureBuilder<CardService>(
-      future: Provider.of<Future<CardService>>(context, listen: false),
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.done) {
-          // Data is loaded, show the main app
-          return const MaterialApp(
-            home: HomePage(), // Use HomePage as the home screen
-          );
-        } else {
-          // Still loading, show a progress indicator
-          return const Center(child: CircularProgressIndicator());
-        }
-      },
+      home: HomePage(),
     );
   }
 }

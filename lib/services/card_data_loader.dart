@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart' show rootBundle;
 import 'dart:async' show Future;
 import 'package:csv/csv.dart';
+import 'dart:developer' as developer; // Import dart:developer
 import 'package:myapp/core/models/models.dart' as models;
 import 'package:flutter/material.dart' as material; // Use material prefix
 
@@ -67,18 +68,17 @@ class CardDataLoader {
               final String primarySourceReference = row[14].toString();
 
               // --- Construct image path ---
-              final String cardImagePath = 'assets/game_mode/tcg_card_battle/images/cards/${imageName}.png';
+              final String cardImagePath = 'assets/game_mode/tcg_card_battle/images/cards/$imageName.png';
               try {
+                // Check if image exists (optional, can be resource intensive)
+                // await rootBundle.load(cardImagePath);
               } catch (imageError) {
-                print('Error loading image for card $name at path $cardImagePath: $imageError'); // Log error
+                developer.log('Error loading image for card $name at path $cardImagePath: $imageError'); // Log error
                  // Optionally, you could assign a placeholder image path here
                  // cardImagePath = 'assets/placeholders/placeholder_image.png';
               }
 
               // --- Assign placeholder values for game stats and copyrightMark ---
-              final int attack = 0;
-              final int health = 0;
-              final int energy = 0;
               final String rarity = "N/A";
               final int level = 0;
               final String copyrightMark = "©";
@@ -91,9 +91,9 @@ class CardDataLoader {
                 id: id,
                 name: name,
                 cardImagePath: cardImagePath,
-                attack: attack,
-                health: health,
-                energy: energy,
+                attack: 0, // Placeholder
+                health: 0, // Placeholder
+                energy: 0, // Placeholder
                 rarity: rarity,
                 level: level,
                 type: type,
@@ -116,21 +116,19 @@ class CardDataLoader {
               );
               allLoadedCards.add(card);
             } catch (e) {
-              print('Error parsing card row in $csvPath: $row - $e');
-              // Log error with row data
+              developer.log('Error parsing card row in $csvPath: $row - $e'); // Log error with row data
             }
           } else {
-            print('Skipping row due to insufficient columns in $csvPath: $row');
-            // Handle rows with insufficient columns
+            developer.log('Skipping row due to insufficient columns in $csvPath: $row'); // Handle rows with insufficient columns
           }
         }
       } catch (e) {
-        print('Error loading or parsing CSV file $csvPath: $e');
+        developer.log('Error loading or parsing CSV file $csvPath: $e'); // Handle file loading or parsing errors
         // Handle file loading or parsing errors
         // Continue to the next file
       }
     }
-    print('Total cards loaded: ${allLoadedCards.length}'); // Print total loaded cards
+    developer.log('Total cards loaded: ${allLoadedCards.length}', name: 'CardDataLoader'); // Log total loaded cards
     return allLoadedCards; // Return the aggregated list of cards
-  }
+  } 
 }
