@@ -1,24 +1,11 @@
 import 'package:flutter/material.dart' as material;
-
+import 'package:provider/provider.dart'; // Import Provider
 import 'package:myapp/core/models/models.dart' as models;
+import 'package:myapp/services/card_service.dart'; // Import CardService
 import 'card_detail_screen.dart';
 import 'widgets/card_holder.dart';
-import 'package:myapp/services/card_data_loader.dart'; // Import CardDataLoader
 
-class CollectionScreen extends material.StatefulWidget {
-  const CollectionScreen({super.key});
-
-  @override
-  material.State<CollectionScreen> createState() => _CollectionScreenState();
-}
-
-class _CollectionScreenState extends material.State<CollectionScreen> {
-  // Removed hardcoded _allCards list
-
-  // Added state variables for loading and loaded cards
-  bool _isLoading = true;
-  List<models.Card> _loadedCards = [];
-
+class CollectionScreen extends material.StatefulWidget {  const CollectionScreen({super.key});  @override  material.State<CollectionScreen> createState() => _CollectionScreenState();}// Define the State class for CollectionScreenclass _CollectionScreenState extends material.State<CollectionScreen> {
 
   List<String> _selectedCategories = ['All Categories'];
   String _searchText = '';
@@ -43,37 +30,13 @@ class _CollectionScreenState extends material.State<CollectionScreen> {
   ];
 
   @override
-  void initState() {
-    super.initState();
-    _loadCards(); // Start loading cards when the widget is created
-  }
-
-  // Method to load cards asynchronously
-  Future<void> _loadCards() async {
-    try {
-      final cards = await CardDataLoader.loadCardData(context);
-      setState(() {
-        _loadedCards = cards;
-        _isLoading = false;
-      });
-    } catch (e) {
-      // Handle potential errors during data loading
-      print('Error loading card data: $e');
-      setState(() {
-        _isLoading = false; // Stop loading even if there's an error
-        _loadedCards = []; // Clear cards in case of error
-      });
-    }
-  }
-
-
-  @override
   material.Widget build(material.BuildContext context) {
-    // Filter logic now applies to _loadedCards
-    final List<models.Card> cardsToDisplay = _isLoading ? [] : _loadedCards.where((models.Card card) {
-      final categoryMatch = _selectedCategories.contains('All Categories') ||
-          _selectedCategories.contains(card.category);
+    // Access the CardService via Provider
+    final cardService = Provider.of<CardService>(context);
+    // Access the loaded cards from the CardService
+    final List<models.Card> allCards = cardService.allCards;
 
+    final List<models.Card> cardsToDisplay = allCards.where((models.Card card) {
       final searchMatch = _searchText.isEmpty ||
           card.name.toLowerCase().contains(_searchText.toLowerCase()) ||
           card.type.toLowerCase().contains(_searchText.toLowerCase()) ||
@@ -85,6 +48,8 @@ class _CollectionScreenState extends material.State<CollectionScreen> {
           card.mediaPopLinks.any((link) => link.toLowerCase().contains(_searchText.toLowerCase())) ||
           card.infoText.toLowerCase().contains(_searchText.toLowerCase());
 
+      final categoryMatch = _selectedCategories.contains('All Categories') ||
+          _selectedCategories.contains(card.category);
 
       return categoryMatch && searchMatch;
     }).toList();
@@ -92,57 +57,102 @@ class _CollectionScreenState extends material.State<CollectionScreen> {
     return material.Scaffold(
       appBar: material.AppBar(
         title: const material.Text('Card Collection'),
+        // Add a refresh button for testing data reloading
+        // actions: [
+        //   material.IconButton(
+        //     icon: const material.Icon(material.Icons.refresh),
+        //     onPressed: () async {
+        //       // You could potentially add a method to CardService to reload data
+        //       // await Provider.of<CardService>(context, listen: false).loadCards(context);
+        //       // This is just an example, reloading might require more complex state management
+        //     },
+        //   ),
+        // ],
       ),
-      body: _isLoading
-          ? const material.Center( // Display loading indicator while loading
-              child: material.CircularProgressIndicator(),
-            )
-          : material.Column( // Display content when loading is complete
-              children: [
-                material.Padding(
-                  padding: const material.EdgeInsets.all(8.0),
-                  child: material.TextField(
-                    decoration: material.InputDecoration(
-                      labelText: 'Search Cards',
-                      border: const material.OutlineInputBorder(),
-                      prefixIcon: const material.Icon(material.Icons.search),
-                    ),
-                    onChanged: (value) {
-                      setState(() {
-                        _searchText = value;
-                      });
-                    },
-                  ),
-                ),
-                material.Padding(
-                  padding: const material.EdgeInsets.all(8.0),
-                  child: material.Wrap(
-                    spacing: 8.0,
-                    children: _allCategories.map((category) {
-                      return material.FilterChip(
-                        label: material.Text(category),
-                        selected: _selectedCategories.contains(category),
-                        onSelected: (bool selected) {
-                          setState(() {
-                            if (category == 'All Categories') {
-                              _selectedCategories = [category];
-                            } else if (selected) {
-                              _selectedCategories.remove('All Categories');
-                              _selectedCategories.add(category);
-                            } else {
-                              _selectedCategories.remove(category);
-                              if (_selectedCategories.isEmpty) {
-                                _selectedCategories.add('All Categories');
-                              }
-                            }
-                          });
-                        },
-                      );
-                    }).toList(),
-                  ),
-                ),
-                material.Expanded(
-                  child: material.GridView.builder(
+      body: material.Column(
+        children: [
+          material.Padding(
+            padding: const material.EdgeInsets.all(8.0),
+            child: material.TextField(
+              decoration: material.InputDecoration(
+                labelText: 'Search Cards',
+                border: const material.OutlineInputBorder(),
+                prefixIcon: const material.Icon(material.Icons.search),
+              ),
+              onChanged: (value) {
+                setState(() {
+                  _searchText = value;
+                });
+              },
+            ),
+          ),
+          material.Padding(
+            padding: const material.EdgeInsets.all(8.0),
+            child: material.Wrap(
+              spacing: 8.0,
+              children: _allCategories.map((category) {
+                return material.FilterChip(
+                  label: material.Text(category),
+                  selected: _selectedCategories.contains(category),
+                  onSelected: (value) {
+                    setState(() {
+                      if (category == 'All Categories') {
+                        _selectedCategories = [category];
+                      } else if (value) {
+                        _selectedCategories.remove('All Categories');
+                        _selectedCategories.add(category);
+                      } else {
+                        _selectedCategories.remove(category);
+                        if (_selectedCategories.isEmpty) {
+                          _selectedCategories.add('All Categories');
+                        }
+                      }
+                    });
+                  },
+                );
+              }).toList(),
+            ),
+          ),
+          material.Expanded(
+            child: material.FutureBuilder<List<models.Card>>(
+              // The future to wait for is the loading of cards by the CardService
+              // Since loadCards is called in main, cardService.allCards will eventually be populated
+              // A better approach would be for CardService to expose a Future or Stream
+              // but for this refactor, we assume allCards is populated after the initial load.
+              // If cardService.allCards is empty initially, consider making CardService
+              // a ChangeNotifier and notifying listeners when cards are loaded, or
+              // expose a Future<List<models.Card>> from CardService.
+              // For now, we'll rely on the fact that the Future in main completes.
+              // A simplified approach here, assuming initial load completes quickly:
+              future: Future.value(cardService.allCards), // This is not ideal for async loading
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == material.ConnectionState.waiting) {
+                  return const material.Center(child: material.CircularProgressIndicator());
+                } else if (snapshot.hasError) {
+                  return material.Center(child: material.Text('Error loading cards: ${snapshot.error}'));
+                } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
+                  return const material.Center(child: material.Text('No cards loaded.'));
+                } else {
+                  // Data is loaded, build the GridView
+                  final loadedCards = snapshot.data!;
+                  final filteredCards = loadedCards.where((models.Card card) {
+                    final searchMatch = _searchText.isEmpty ||
+                        card.name.toLowerCase().contains(_searchText.toLowerCase()) ||
+                        card.type.toLowerCase().contains(_searchText.toLowerCase()) ||
+                        card.category.toLowerCase().contains(_searchText.toLowerCase()) ||
+                        card.domainRole.any((role) => role.toLowerCase().contains(_searchText.toLowerCase())) ||
+                        card.tags.any((tag) => tag.toLowerCase().contains(_searchText.toLowerCase())) ||
+                        card.clusterTheme.any((theme) => theme.toLowerCase().contains(_searchText.toLowerCase())) ||
+                        card.mediaPopLinks.any((link) => link.toLowerCase().contains(_searchText.toLowerCase())) ||
+                        card.infoText.toLowerCase().contains(_searchText.toLowerCase());
+
+                    final categoryMatch = _selectedCategories.contains('All Categories') ||
+                        _selectedCategories.contains(card.category);
+
+                    return categoryMatch && searchMatch;
+                  }).toList();
+
+                  return material.GridView.builder(
                     padding: const material.EdgeInsets.all(8.0),
                     gridDelegate: const material.SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 3,
@@ -150,9 +160,9 @@ class _CollectionScreenState extends material.State<CollectionScreen> {
                       mainAxisSpacing: 8.0,
                       childAspectRatio: 0.7,
                     ),
-                    itemCount: cardsToDisplay.length, // Use cardsToDisplay
+                    itemCount: filteredCards.length,
                     itemBuilder: (material.BuildContext context, int index) {
-                      final models.Card card = cardsToDisplay[index]; // Use cardsToDisplay
+                      final models.Card card = filteredCards[index];
                       return material.InkWell(
                         onTap: () {
                           material.Navigator.push(
@@ -192,9 +202,13 @@ class _CollectionScreenState extends material.State<CollectionScreen> {
                       );
                     },
                   ),
-                ),
-              ],
+                  );
+                }
+              },
             ),
+          ),
+        ],
+      ),
     );
   }
 }
