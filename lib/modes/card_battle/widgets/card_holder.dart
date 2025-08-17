@@ -15,6 +15,16 @@ class CardHolder extends StatelessWidget {
   final List<String> weaknesses;
   final List<String> resistances;
   final String infoText;
+  // New fields from CSV
+  final String region;
+  final List<String> domainRole;
+  final List<String> tags;
+  final String status;
+  final String impact;
+  final String confidenceBeliefLevel;
+  final List<String> clusterTheme;
+  final List<String> mediaPopLinks;
+  final String primarySourceReference;
 
   const CardHolder({
     super.key,
@@ -32,6 +42,16 @@ class CardHolder extends StatelessWidget {
     required this.weaknesses,
     required this.resistances,
     required this.infoText,
+    // New fields from CSV
+    required this.region,
+    required this.domainRole,
+    required this.tags,
+    required this.status,
+    required this.impact,
+    required this.confidenceBeliefLevel,
+    required this.clusterTheme,
+    required this.mediaPopLinks,
+    required this.primarySourceReference,
   });
 
   @override

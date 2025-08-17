@@ -15,7 +15,16 @@ class Card {
   final List<String> weaknesses;
   final List<String> resistances;
   final String infoText;
+  final String region;
+  final List<String> domainRole; // Corrected type to List<String>
+  final List<String> tags;
+  final String status;
+  final String impact;
+  final String confidenceBeliefLevel;
+  final List<String> clusterTheme; // Corrected type to List<String>
+  final List<String> mediaPopLinks;
   final String category;
+  final String primarySourceReference; // Added primarySourceReference
 
   Card({
     required this.id,
@@ -33,9 +42,17 @@ class Card {
     required this.weaknesses,
     required this.resistances,
     required this.infoText,
+    required this.region,
+    required this.domainRole, // Type is List<String>
+    required this.tags,
+    required this.status,
+    required this.impact,
+    required this.confidenceBeliefLevel,
+    required this.clusterTheme, // Type is List<String>
+    required this.mediaPopLinks,
     required this.category,
+    required this.primarySourceReference, // Added primarySourceReference
   });
-
 }
 
 // Represents the state of the player's inventory in the card battle mode
@@ -47,7 +64,7 @@ class BaseState {
   final int population;
 
   BaseState({
- required this.resources,
+    required this.resources,
     required this.buildings,
     required this.population,
   });

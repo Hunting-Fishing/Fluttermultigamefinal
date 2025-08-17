@@ -48,6 +48,7 @@ dependencies:
   graphview: ^1.2.0
   particles_flutter: ^1.0.1
   animations: ^2.0.11
+  csv: ^6.0.0
 
 dev_dependencies:
   flutter_test:
@@ -100,6 +101,7 @@ flutter:
     - assets/images/shared/
     - assets/images/shared/icons/
     - assets/images/shared/ui/
+    - assets/Data/ # Add this line here
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
 
